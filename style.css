@@ -1,0 +1,149 @@
+/* Цвета сайта: меняешь здесь, меняется везде */
+:root {
+  --background: #faf4ec;
+  --card: #fffdf9;
+  --text: #2e2622;
+  --muted: #6b5d55;
+  --accent: #2f6b4f;
+  --line: #e0cdbd;
+}
+
+body {
+  margin: 0;
+  background: var(--background);
+  color: var(--text);
+  font-family: system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
+  font-size: 1.1rem;
+  line-height: 1.6;
+}
+
+main {
+  max-width: 640px;
+  margin: 0 auto;
+  padding: 56px 20px;
+}
+
+section {
+  margin-bottom: 56px;
+}
+
+h1 {
+  margin: 0 0 16px;
+  font-size: clamp(2.2rem, 9vw, 3.5rem);
+  line-height: 1.1;
+}
+
+h2 {
+  margin: 48px 0 16px;
+  font-size: 1.6rem;
+}
+
+h3 {
+  margin: 0;
+}
+
+a {
+  color: var(--accent);
+}
+
+/* Кнопка «Написать в Telegram» */
+.button {
+  display: inline-block;
+  padding: 12px 24px;
+  border-radius: 8px;
+  background: var(--accent);
+  color: white;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.button:hover {
+  background: var(--text);
+}
+
+ul {
+  padding-left: 20px;
+}
+
+li {
+  margin: 8px 0;
+}
+
+/* Маршрут: каждый пункт списка — остановка */
+ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+ol li {
+  position: relative;
+  margin: 0;
+  padding: 0 0 28px 36px;
+  color: var(--muted);
+}
+
+ol strong {
+  display: block;
+  color: var(--text);
+  font-size: 1.2rem;
+}
+
+/* Точка остановки */
+ol li::before {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  top: 8px;
+  left: 0;
+  box-sizing: border-box;
+  width: 16px;
+  height: 16px;
+  border: 3px solid var(--accent);
+  border-radius: 50%;
+  background: var(--accent);
+}
+
+/* Линия до следующей остановки */
+ol li::after {
+  content: "";
+  position: absolute;
+  top: 16px;
+  bottom: -8px;
+  left: 7px;
+  border-left: 2px solid var(--accent);
+}
+
+/* Последняя остановка ещё впереди: пунктир и пустая точка */
+ol li:nth-last-child(2)::after {
+  border-left-style: dashed;
+}
+
+ol li:last-child {
+  padding-bottom: 0;
+}
+
+ol li:last-child::before {
+  background: var(--background);
+}
+
+ol li:last-child::after {
+  display: none;
+}
+
+/* Карточка проекта */
+article {
+  padding: 20px 24px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--card);
+}
+
+article p {
+  margin: 8px 0 0;
+}
+
+footer {
+  color: var(--muted);
+  font-size: 0.95rem;
+}
